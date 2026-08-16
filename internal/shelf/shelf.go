@@ -109,7 +109,7 @@ func Read(items []Item, shelf span.Span) Report {
 // one to its left.
 func orderRule(items []Item) []Finding {
 	var out []Finding
-	for i := 1; i < len(items)-1; i++ {
+	for i := 1; i < len(items); i++ {
 		left, right := items[i-1], items[i]
 		if order.Compare(right.Mark, left.Mark) >= 0 {
 			continue
